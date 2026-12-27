@@ -1,6 +1,6 @@
 # ROMA — Pulseras de Piedras Naturales
 
-Catálogo web estático listo para almacenar en GitHub. Incluye 10 fotografías de pulseras, 16 fichas de piedras en bruto con imágenes de referencia generadas, imágenes optimizadas, filtros, buscador, galería ampliable y contacto por WhatsApp.
+Catálogo web estático listo para almacenar en GitHub. Incluye 11 imágenes de pulseras, 16 fichas de piedras en bruto con imágenes de referencia generadas, imágenes optimizadas, filtros, buscador, galería ampliable y contacto por WhatsApp.
 
 ## Estructura
 
