@@ -1,0 +1,7 @@
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const chips=[...document.querySelectorAll('.chip')], cards=[...document.querySelectorAll('.stone')], search=document.getElementById('stoneSearch');let selected='Todas';
+function applyFilter(){let count=0; const q=norm(search.value.trim());for(const card of cards){const show=(selected==='Todas'||card.dataset.category===selected)&&norm(card.dataset.search).includes(q);card.hidden=!show;if(show)count++;}document.getElementById('noResults').hidden=count>0;}
+chips.forEach(chip=>chip.addEventListener('click',()=>{selected=chip.dataset.filter;chips.forEach(c=>c.setAttribute('aria-pressed',String(c===chip)));applyFilter();}));search.addEventListener('input',applyFilter);
+const dialog=document.getElementById('photoDialog'), dialogImg=document.getElementById('dialogImage'), dialogTitle=document.getElementById('dialogTitle'), dialogContact=document.getElementById('dialogContact');
+document.querySelectorAll('.photo-button').forEach(btn=>btn.addEventListener('click',()=>{const img=btn.querySelector('img');dialogImg.src=img.src;dialogImg.alt=img.alt;dialogTitle.textContent=btn.dataset.name;document.getElementById('dialogMaterials').textContent=btn.closest('.bracelet').querySelector('.materials').textContent;dialogContact.href=btn.closest('.bracelet').querySelector('.small-link').href;dialog.showModal();}));
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
